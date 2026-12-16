@@ -3,176 +3,484 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Дешевле в Уфе — сканер цен</title>
+<title>Дешевле в Уфе</title>
 <style>
-:root{--bg:#f4f6f8;--card:#fff;--tx:#14171c;--mut:#667085;--ac:#15803d;--bd:#e2e6ea;--wb:#fef3c7;--wt:#92400e;--best:#dcfce7;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1214;--card:#1a1e22;--tx:#eef1f4;--mut:#9aa4af;--ac:#22c55e;--bd:#2c333a;--wb:#3a2f0b;--wt:#fcd34d;--best:#12351f}}
-:root[data-theme="dark"]{--bg:#0f1214;--card:#1a1e22;--tx:#eef1f4;--mut:#9aa4af;--ac:#22c55e;--bd:#2c333a;--wb:#3a2f0b;--wt:#fcd34d;--best:#12351f}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#f4f6f8;--card:#fff;--tx:#14171c;--mut:#667085;--ac:#15803d;--bd:#e2e6ea;--wb:#fef3c7;--wt:#92400e;--best:#dcfce7}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1214;--card:#1a1e22;--tx:#eef1f4;--mut:#9aa4af;--ac:#22c55e;--bd:#2c333a;--wb:#3a2f0b;--wt:#fcd34d;--best:#12351f}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:520px;margin:0 auto;padding:16px}
-h1{font-size:22px;margin:4px 0 2px}h2{font-size:15px;margin:0 0 10px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top,0px) 0 calc(72px + env(safe-area-inset-bottom,0px))}
+main{max-width:520px;margin:0 auto;padding:14px}
+h1{font-size:21px;margin:2px 0}h2{font-size:17px;margin:0 0 6px}
 .mut{color:var(--mut);font-size:13px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:12px 0}
 .demo{background:var(--wb);color:var(--wt);border-radius:10px;padding:8px 12px;font-size:13px;margin:10px 0}
-button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:14px 16px;background:var(--ac);color:#fff;width:100%;min-height:48px}
+button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:12px 16px;background:var(--ac);color:#fff;width:100%;min-height:46px}
 button.sec{background:transparent;color:var(--tx);border:1px solid var(--bd)}
-.row{display:flex;gap:8px;margin-top:10px}.row button{width:auto}
-input{flex:1;min-width:0;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{width:auto;min-height:40px;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500;background:transparent;color:var(--mut);border:1px solid var(--bd)}
-.chip[aria-pressed=true]{background:var(--ac);color:#fff;border-color:var(--ac)}
-#reader{border-radius:12px;overflow:hidden;margin-bottom:10px}
-.res{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border-radius:10px}
-.res+.res{border-top:1px solid var(--bd)}
-.res.best{background:var(--best);border:0}
-.res b{font-size:17px}
+button.sm{width:auto;min-height:40px;padding:8px 14px}
+input,select{font:inherit;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);width:100%;min-width:0}
+.row{display:flex;gap:8px;margin-top:10px}.row>*{flex:1}.row button{flex:0 0 auto;width:auto}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin:8px 0}
+.chip{flex:0 0 auto;width:auto;min-height:38px;padding:7px 13px;border-radius:999px;font-size:14px;font-weight:500;background:transparent;color:var(--mut);border:1px solid var(--bd)}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.it,.res{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 4px}
+.it+.it,.res+.res{border-top:1px solid var(--bd)}
+.res{padding:10px;border-radius:10px}.res.best{background:var(--best);border:0}
 .tag{font-size:12px;color:var(--ac);font-weight:700}
-.hist{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:transparent;color:var(--tx);font-weight:500;padding:10px 0;border-radius:0;border-top:1px solid var(--bd);min-height:44px}
-#out h2{font-size:18px;margin:0 0 4px}
+.q{display:flex;align-items:center;gap:8px;flex:0 0 auto}.q button{width:40px;min-height:40px;padding:0}.q button.sm{width:auto;padding:8px 12px}.q span{min-width:28px;text-align:center}
 .pimg{width:64px;height:64px;object-fit:contain;border-radius:8px;background:#fff;float:right;margin-left:10px}
+#reader,#reader2{border-radius:12px;overflow:hidden;margin-bottom:10px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{background:transparent;color:var(--mut);border-radius:0;font-size:13px;min-height:58px}
+nav button.on{color:var(--ac)}
+#bar{position:fixed;left:12px;right:12px;bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+#ov{position:fixed;inset:0;background:#fff;color:#000;z-index:9;padding:24px;text-align:center;overflow:auto}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
 <h1>🛒 Дешевле в Уфе</h1>
-<div class="mut">Сканируйте штрихкод — найдём, где товар дешевле</div>
-<div class="demo">Названия товаров берутся из открытых баз (Open Food Facts и др.). Цены пока демонстрационные.</div>
+<div class="demo">Все цены ориентировочные: это оценка, а не данные магазинов. Точную цену можно указать вручную («Уточнить цену»).</div>
 
-<div class="card">
-<div id="reader" hidden></div>
-<button id="scan">📷 Сканировать штрихкод</button>
-<button id="stop" class="sec" hidden style="margin-top:8px">Остановить камеру</button>
-<div class="row"><input id="ean" inputmode="numeric" placeholder="Или введите штрихкод" aria-label="Штрихкод"><button id="go">Найти</button></div>
-<div class="mut" style="margin-top:8px">Для проверки без камеры: <a href="#" data-d="4600000000017">молоко</a> · <a href="#" data-d="4600000000024">хлеб</a> · <a href="#" data-d="4600000000031">кофе</a> · <a href="#" data-d="3017620422003">Nutella (реальный код)</a></div>
-<div id="msg" class="mut" role="status" style="margin-top:8px"></div>
-</div>
+<section id="p-scan">
+ <div class="card">
+  <div id="reader" hidden></div>
+  <button id="scan">📷 Сканировать штрихкод</button>
+  <button id="stop" class="sec" hidden style="margin-top:8px">Остановить камеру</button>
+  <div class="row"><input id="ean" inputmode="numeric" placeholder="Или введите штрихкод" aria-label="Штрихкод"><button id="go">Найти</button></div>
+  <div class="mut" style="margin-top:8px">Проверка без камеры: <a href="#" data-d="3017620422003">Nutella</a></div>
+  <div id="msg" class="mut" role="status" style="margin-top:8px"></div>
+ </div>
+ <div id="out"></div>
+</section>
 
-<div id="out" class="card" hidden></div>
+<section id="p-cat" hidden>
+ <div id="catv">
+  <input id="q" placeholder="🔍 Найти товар" aria-label="Поиск товара">
+  <div id="chips" class="chips"></div>
+  <div id="list" class="card" style="padding:6px 10px"></div>
+ </div>
+ <div id="cartv" hidden></div>
+</section>
 
-<div class="card">
-<h2>Магазины Уфы для сравнения</h2>
-<div id="stores" class="chips"></div>
-<div class="mut" style="margin-top:8px">Список составлен вручную — проверьте и дополните в массиве STORES.</div>
-</div>
-
-<div id="hw" class="card" hidden><h2>Недавние сканы</h2><div id="hist"></div></div>
+<section id="p-cards" hidden>
+ <h2>Карты магазинов</h2>
+ <div id="cl"></div>
+ <div class="card">
+  <div id="reader2" hidden></div>
+  <button id="cscan">📷 Сканировать карту</button>
+  <button id="cstop" class="sec" hidden style="margin-top:8px">Остановить камеру</button>
+  <div class="row"><input id="cnum" placeholder="Номер или код карты" aria-label="Номер карты"></div>
+  <div class="row"><select id="cst" aria-label="Магазин"></select><button id="cadd">Добавить</button></div>
+  <div id="cmsg" class="mut" role="status" style="margin-top:8px"></div>
+  <div class="mut" style="margin-top:6px">Карты хранятся только на этом телефоне.</div>
+ </div>
+</section>
 </main>
 
+<div id="bar" hidden><button id="openc"></button></div>
+<nav>
+ <button data-t="scan" class="on">📷<br>Скан</button>
+ <button data-t="cat">🛒<br>Каталог</button>
+ <button data-t="cards">💳<br>Карты</button>
+</nav>
+<div id="ov" hidden>
+ <h2 id="ovt"></h2>
+ <svg id="bc" style="max-width:100%"></svg><div id="qr" style="display:inline-block"></div>
+ <p id="ovn" style="font-size:20px;letter-spacing:1px;word-break:break-all"></p>
+ <button id="ovx" style="margin-top:12px">Закрыть</button>
+ <button id="ovd" class="sec" style="margin-top:8px;color:#b91c1c;border-color:#b91c1c">Удалить карту</button>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 const $=s=>document.querySelector(s);
-// k — демо-коэффициент цены сети
-const STORES=[
- {id:'5ka',n:'Пятёрочка',k:1.00},{id:'mgn',n:'Магнит',k:1.02},{id:'len',n:'Лента',k:0.97},
- {id:'auc',n:'Ашан',k:0.99},{id:'kb',n:'Красное&Белое',k:1.05},{id:'bri',n:'Бристоль',k:1.04},
- {id:'fix',n:'Fix Price',k:0.95},{id:'svf',n:'Светофор',k:0.93}
-];
-const CAT={'4600000000017':{n:'Молоко 3,2%, 900 мл',p:82},'4600000000024':{n:'Хлеб белый, 400 г',p:48},'4600000000031':{n:'Кофе растворимый, 190 г',p:560}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let sel=new Set(ls.get('stores',STORES.map(s=>s.id)));
-let hist=ls.get('hist',[]);
-let sc=null;
 const hash=s=>{let x=0;for(const c of s)x=(x*31+c.charCodeAt(0))>>>0;return x};
 const rub=v=>v.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₽';
-const say=t=>{$('#msg').textContent=t||''};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-// Открытые базы товаров: еда, косметика, прочее (одинаковый API)
+const say=t=>{$('#msg').textContent=t||'';$('#cmsg').textContent=t||''};
+
+// k — условная наценка сети (ориентир). fix — Fix Price: только часть товаров
+const STORES=[{id:'mgn',n:'Магнит',k:1.00},{id:'5ka',n:'Пятёрочка',k:1.03},{id:'mon',n:'Монетка',k:0.97},{id:'yar',n:'Ярмарка',k:0.94},{id:'fix',n:'Fix Price',k:0.90,fix:1}];
+const FIXC=['Крупы и макароны','Бакалея','Консервы','Сладкое','Чай и кофе','Напитки','Быт и гигиена'];
+
+// Ориентировочные базовые цены, ₽. Формат: Название|цена. «, кг» в конце — цена за килограмм.
+const RAW=`
+#Молочное
+Молоко 3,2% 900 мл|99
+Молоко 2,5% 900 мл|93
+Молоко отборное 1 л|109
+Кефир 2,5% 900 мл|92
+Ряженка 4% 450 мл|60
+Сметана 20% 300 г|98
+Творог 5% 200 г|85
+Йогурт питьевой 270 г|72
+Сыр Российский 200 г|240
+Сыр Моцарелла 125 г|130
+Масло сливочное 82% 180 г|235
+Масло сливочное 72% 180 г|205
+Сливки 10% 200 мл|82
+Сырок глазированный 45 г|38
+#Хлеб и выпечка
+Хлеб белый нарезной 400 г|54
+Хлеб Бородинский 350 г|62
+Батон нарезной 350 г|48
+Лаваш тонкий 200 г|52
+Баранки 300 г|68
+Тесто слоёное 500 г|135
+#Яйца
+Яйца куриные С1, 10 шт|125
+Яйца куриные С0, 10 шт|139
+Яйца перепелиные 20 шт|105
+#Мясо и птица
+Куриная грудка филе, кг|420
+Курица тушка охлаждённая, кг|235
+Окорочка куриные, кг|230
+Крылья куриные, кг|260
+Бедро куриное филе, кг|390
+Фарш свино-говяжий, кг|480
+Фарш говяжий, кг|650
+Свинина шея, кг|590
+Свинина лопатка, кг|520
+Говядина мякоть, кг|790
+Индейка филе, кг|620
+#Колбасы и сосиски
+Колбаса вареная Докторская, кг|430
+Сосиски молочные 450 г|235
+Сардельки 400 г|230
+Колбаса сырокопчёная 250 г|310
+Ветчина 300 г|245
+Бекон нарезка 150 г|195
+Сало солёное 200 г|180
+Паштет печёночный 100 г|65
+#Рыба и морепродукты
+Минтай филе, кг|330
+Горбуша потрошёная, кг|450
+Скумбрия холодного копчения, кг|520
+Сельдь слабосолёная 300 г|160
+Креветки варёно-мороженые 500 г|520
+Крабовые палочки 200 г|105
+#Овощи
+Картофель, кг|48
+Морковь, кг|42
+Лук репчатый, кг|40
+Капуста белокочанная, кг|38
+Свёкла, кг|40
+Помидоры, кг|195
+Огурцы, кг|155
+Перец болгарский, кг|290
+Чеснок, кг|330
+Баклажаны, кг|170
+Кабачки, кг|90
+Грибы шампиньоны 400 г|130
+#Фрукты
+Яблоки, кг|125
+Бананы, кг|115
+Апельсины, кг|175
+Мандарины, кг|165
+Лимоны, кг|190
+Груши, кг|190
+Виноград, кг|260
+Киви, кг|240
+#Крупы и макароны
+Гречка 800 г|115
+Рис круглозёрный 900 г|98
+Рис длиннозёрный 900 г|108
+Пшено 800 г|62
+Овсянка Геркулес 500 г|55
+Хлопья овсяные быстрые 400 г|72
+Перловка 800 г|58
+Спагетти 450 г|78
+Макароны рожки 450 г|72
+Горох колотый 800 г|78
+Фасоль красная 400 г|110
+Манка 700 г|58
+#Бакалея
+Мука пшеничная 2 кг|110
+Сахар-песок 1 кг|78
+Соль 1 кг|32
+Масло подсолнечное 1 л|155
+Масло оливковое 500 мл|620
+Майонез 380 г|92
+Кетчуп 300 г|88
+Горчица 100 г|45
+Томатная паста 270 г|98
+Мёд 500 г|420
+Перец чёрный молотый 20 г|45
+Дрожжи сухие 11 г|18
+#Консервы
+Горошек зелёный 400 г|82
+Кукуруза 340 г|92
+Тушёнка говяжья 338 г|225
+Горбуша консервы 245 г|165
+Шпроты в масле 160 г|135
+Сардина в масле 250 г|140
+Фасоль консервированная 400 г|88
+Огурцы маринованные 680 г|135
+Томаты в соку 400 г|120
+Сгущённое молоко 380 г|155
+#Сладкое
+Шоколад молочный 90 г|105
+Шоколад тёмный 85 г|115
+Печенье сахарное 200 г|75
+Печенье овсяное 300 г|95
+Вафли 200 г|70
+Конфеты шоколадные 200 г|230
+Зефир 250 г|135
+Мармелад 300 г|110
+Пряники 350 г|105
+Мороженое пломбир 100 г|68
+Джем клубничный 350 г|135
+Батончик шоколадный 50 г|58
+#Чай и кофе
+Чай чёрный 100 пакетиков|260
+Чай зелёный 25 пакетиков|110
+Чай чёрный листовой 100 г|135
+Кофе растворимый 190 г|560
+Кофе молотый 250 г|440
+Кофе в зёрнах 1 кг|1450
+Какао-порошок 100 г|95
+#Напитки
+Вода питьевая 1,5 л|42
+Вода газированная 1,5 л|48
+Вода питьевая 5 л|95
+Минеральная вода 0,5 л|50
+Сок яблочный 1 л|115
+Сок апельсиновый 1 л|130
+Кола 1,5 л|125
+Лимонад 1,5 л|110
+Квас 1,5 л|85
+Морс клюквенный 1 л|140
+Энергетик 450 мл|105
+Холодный чай 1 л|95
+#Заморозка
+Пельмени 800 г|330
+Вареники с картофелем 800 г|260
+Блинчики с мясом 400 г|235
+Овощная смесь 400 г|125
+Картофель фри 450 г|130
+Пицца замороженная 350 г|240
+Наггетсы 300 г|215
+Котлеты куриные 400 г|235
+#Быт и гигиена
+Туалетная бумага 8 рулонов|230
+Бумажные полотенца 2 рулона|110
+Салфетки 100 шт|45
+Стиральный порошок 3 кг|520
+Гель для стирки 1 л|330
+Средство для посуды 450 мл|110
+Мыло туалетное 90 г|45
+Шампунь 400 мл|285
+Зубная паста 100 мл|165
+Зубная щётка|110
+Мешки для мусора 30 л, 30 шт|85
+Губки для посуды 5 шт|60
+`;
+const P=[];{let c='';RAW.trim().split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l[0]==='#')c=l.slice(1);else{const a=l.split('|');P.push({id:'c'+P.length,n:a[0],c:c,b:+a[1]})}})}
+let CP=ls.get('cp',[]),EM=ls.get('em',{}),MY=ls.get('my',{}),CART=ls.get('cart',{}),CARDS=ls.get('cards',[]);
+const all=()=>P.concat(CP);
+const byId=id=>all().find(p=>p.id===id);
+const kg=p=>/, кг$/.test(p.n),dn=p=>p.n.replace(/, кг$/,''),unit=p=>kg(p)?'кг':'шт';
+
+// Цена товара в магазине: своя (если вводили) или ориентировочная
+function price(p,s){
+ const m=MY[p.id]&&MY[p.id][s.id];if(m)return{v:m.p,my:1};
+ if(s.fix&&(!FIXC.includes(p.c)||hash(p.id+'f')%3===0))return null;
+ const v=Math.max(1,Math.round(p.b*s.k*(1+(hash(p.id+s.id)%11-5)/100)));
+ return{v:v>=20?v-0.01:v};
+}
+const prices=p=>STORES.map(s=>{const r=price(p,s);return r&&{s:s,v:r.v,my:r.my}}).filter(Boolean).sort((a,b)=>a.v-b.v);
+const setPrice=(id,sid,v)=>{MY[id]=MY[id]||{};MY[id][sid]={p:v,d:new Date().toISOString().slice(0,10)};ls.set('my',MY)};
+
+// ---------- Названия по штрихкоду (открытые базы) ----------
 const DBS=['world.openfoodfacts.org','world.openbeautyfacts.org','world.openproductsfacts.org'];
 async function fetchDb(host,ean){
  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),8000);
  try{
-  const r=await fetch('https://'+host+'/api/v2/product/'+ean+'.json?fields=product_name,product_name_ru,generic_name,brands,quantity,image_front_small_url',{signal:ctl.signal});
+  const r=await fetch('https://'+host+'/api/v2/product/'+ean+'.json?fields=product_name,product_name_ru,generic_name,brands,quantity,image_front_small_url,image_small_url,image_front_url,image_thumb_url,image_url',{signal:ctl.signal});
   const j=await r.json();
   if(j.status!==1||!j.product)return null;
   const p=j.product,n=(p.product_name_ru||p.product_name||p.generic_name||'').trim();
   if(!n)return null;
-  return{n:n,brand:(p.brands||'').split(',')[0].trim(),qty:(p.quantity||'').trim(),img:p.image_front_small_url||''};
+  return{n:n,brand:(p.brands||'').split(',')[0].trim(),qty:(p.quantity||'').trim(),img:p.image_front_small_url||p.image_small_url||p.image_front_url||p.image_thumb_url||p.image_url||''};
  }catch(e){return undefined}finally{clearTimeout(t)}
 }
-// Возвращает {n,brand,qty,img} | null (не найден) | {err:1} (нет связи)
 async function lookupName(ean){
- if(CAT[ean])return{n:CAT[ean].n,brand:'',qty:'',img:''};
- const cache=ls.get('names',{});
+ const cache=ls.get('names2',{});
  if(cache[ean])return cache[ean];
  let err=false;
  for(const h of DBS){
   const r=await fetchDb(h,ean);
-  if(r){
-   const ks=Object.keys(cache);if(ks.length>100)ks.slice(0,50).forEach(k=>delete cache[k]);
-   cache[ean]=r;ls.set('names',cache);return r;
-  }
+  if(r){const ks=Object.keys(cache);if(ks.length>100)ks.slice(0,50).forEach(k=>delete cache[k]);cache[ean]=r;ls.set('names2',cache);return r}
   if(r===undefined)err=true;
  }
  return err?{err:1}:null;
 }
-
-// Здесь позже будет запрос к вашему серверу: fetch('/api/prices?ean='+ean)
-async function getPrices(ean){
- const p=CAT[ean]||{p:60+hash(ean)%240};
- return{prices:STORES.filter(s=>sel.has(s.id)).map(s=>({s:s.n,v:Math.round(p.p*s.k*(0.92+(hash(ean+s.id)%17)/100)*100)/100}))};
+function best(n){
+ const t=n.toLowerCase().match(/[а-яё]{3,}/g)||[];let b=null,bs=0;
+ for(const p of all()){const w=p.n.toLowerCase();let s=0;t.forEach(x=>{if(w.includes(x.slice(0,5)))s++});if(s>bs){bs=s;b=p}}
+ return bs>=2?b:null;
 }
 
+// ---------- Страница «Скан» ----------
+let cur='';
+function priceRows(p){
+ const ps=prices(p),lo=ps[0],hi=ps[ps.length-1],sv=hi.v-lo.v;
+ return (ps.length>1?'<p style="margin:8px 0"><b>Выгоднее всего: '+lo.s.n+'</b> — экономия до '+rub(sv)+' ('+Math.round(sv/hi.v*100)+'%)</p>':'')
+ +ps.map((x,i)=>'<div class="res'+(i?'':' best')+'"><span>'+x.s.n+(i?'':'<br><span class="tag">ДЕШЕВЛЕ ВСЕГО</span>')+(x.my?'<br><span class="mut">ваша цена</span>':'')+'</span><span style="text-align:right"><b>'+rub(x.v)+'</b>'+(i?'<br><span class="mut">+'+rub(x.v-lo.v)+'</span>':'')+'</span></div>').join('')
+ +'<div class="mut" style="margin:6px 0">Цены ориентировочные'+(kg(p)?' (за 1 кг)':'')+'</div>';
+}
+const storeSel=id=>'<select id="'+id+'" aria-label="Магазин">'+STORES.map(s=>'<option value="'+s.id+'">'+s.n+'</option>').join('')+'</select>';
+function fixForm(p){return '<details style="margin-top:12px"><summary>✏️ Уточнить цену</summary><div class="row">'+storeSel('fs')+'<input id="fp" inputmode="decimal" placeholder="Цена, ₽" aria-label="Цена"></div><button data-fix="'+p.id+'" class="sec" style="margin-top:8px">Сохранить цену</button></details>'}
+function addForm(ean,nm){
+ const b=nm&&best(nm);
+ return '<div class="demo">Такого товара нет в базе. Добавьте его, и цены появятся для всех магазинов.</div>'
+ +'<input id="nn" placeholder="Название" aria-label="Название" value="'+esc(nm)+'">'
+ +'<div class="mut" style="margin:8px 0 4px">Такой товар уже есть в каталоге? (необязательно)</div>'
+ +'<select id="sim" aria-label="Товар из каталога"><option value="">— нет, это новый товар —</option>'+all().map(p=>'<option value="'+p.id+'"'+(b&&b.id===p.id?' selected':'')+'>'+esc(dn(p))+'</option>').join('')+'</select>'
+ +'<div class="row"><input id="np" inputmode="decimal" placeholder="Цена, ₽" aria-label="Цена">'+storeSel('ns')+'</div>'
+ +'<button data-new="'+ean+'" style="margin-top:8px">Сохранить товар</button>';
+}
 async function look(raw){
  const ean=(raw||'').replace(/\D/g,'');
  if(ean.length<8||ean.length>14)return say('Штрихкод — от 8 до 14 цифр');
- if(!sel.size)return say('Выберите хотя бы один магазин');
- say('Ищем товар…');
+ say('Ищем товар…');cur=ean;
  const info=await lookupName(ean);
- const r=await getPrices(ean);
- const found=info&&info.n;
- const title=found?info.n:'Товар не найден в базе';
- const sub=found?[info.brand,info.qty].filter(Boolean).join(' · '):(info&&info.err?'Не удалось связаться с базой товаров — проверьте интернет':'Этого штрихкода нет в открытых базах, цены ниже условные');
- r.prices.sort((a,b)=>a.v-b.v);
- const lo=r.prices[0],hi=r.prices[r.prices.length-1],save=hi.v-lo.v;
- $('#out').hidden=false;
- $('#out').innerHTML='<div style="display:flow-root">'+(found&&info.img?'<img class="pimg" src="'+esc(info.img)+'" alt="" loading="lazy">':'')+'<h2>'+esc(title)+'</h2><div class="mut">'+(sub?esc(sub)+' · ':'')+'Штрихкод '+ean+'</div></div>'
-  +(r.prices.length>1?'<p style="margin:8px 0"><b>Выгоднее всего: '+lo.s+'</b> — экономия до '+rub(save)+' ('+Math.round(save/hi.v*100)+'%)</p>':'')
-  +r.prices.map((x,i)=>'<div class="res'+(i?'':' best')+'"><span>'+x.s+(i?'':'<br><span class="tag">ДЕШЕВЛЕ ВСЕГО</span>')+'</span><span style="text-align:right"><b>'+rub(x.v)+'</b>'+(i?'<br><span class="mut">+'+rub(x.v-lo.v)+'</span>':'')+'</span></div>').join('');
+ const p=EM[ean]&&byId(EM[ean]);
+ const nm=(info&&info.n)||'';
+ const title=p?dn(p):(nm||'Товар не найден в базе');
+ const sub=info&&info.n?[info.brand,info.qty].filter(Boolean).join(' · '):(info&&info.err?'Не удалось связаться с базой названий — проверьте интернет':'');
+ const q=encodeURIComponent(nm?[info.brand,nm].filter(Boolean).join(' '):ean);
+ const body=p?priceRows(p)+'<button data-add="'+p.id+'" style="margin-top:6px">В корзину</button>'+fixForm(p):addForm(ean,nm);
+ $('#out').innerHTML='<div class="card"><div style="display:flow-root">'+(info&&info.img?'<img class="pimg" src="'+esc(info.img)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<h2>'+esc(title)+'</h2><div class="mut">'+(sub?esc(sub)+' · ':'')+'Штрихкод '+ean+'</div></div><div class="mut" style="margin:8px 0">🔍 Найти фото: <a href="https://yandex.ru/images/search?text='+q+'" target="_blank" rel="noopener">Яндекс</a> · <a href="https://www.google.com/search?tbm=isch&q='+q+'" target="_blank" rel="noopener">Google</a></div>'+body+'</div>';
  say('');
- hist=[{e:ean,n:title,v:lo.v,s:lo.s}].concat(hist.filter(x=>x.e!==ean)).slice(0,8);
- ls.set('hist',hist);drawHist();
  $('#out').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
-async function startScan(){
+// ---------- Сканер ----------
+let sc=null;
+async function scanStart(box,stop,goods,cb){
  if(!window.Html5Qrcode)return say('Сканер не загрузился — введите код вручную');
- $('#reader').hidden=false;$('#stop').hidden=false;say('Наведите камеру на штрихкод');
+ $(box).hidden=false;$(stop).hidden=false;say('Наведите камеру на код');
  try{
-  const F=Html5QrcodeSupportedFormats;
-  sc=new Html5Qrcode('reader',{formatsToSupport:[F.EAN_13,F.EAN_8,F.UPC_A,F.UPC_E],experimentalFeatures:{useBarCodeDetector:true},verbose:false});
-  await sc.start({facingMode:'environment'},{fps:10,qrbox:{width:260,height:130}},async t=>{await stopScan();look(t)},()=>{});
- }catch(e){
-  $('#reader').hidden=true;$('#stop').hidden=true;
-  say('Нет доступа к камере — разрешите её в браузере или введите код вручную');
+  const F=Html5QrcodeSupportedFormats,cfg={experimentalFeatures:{useBarCodeDetector:true},verbose:false};
+  if(goods)cfg.formatsToSupport=[F.EAN_13,F.EAN_8,F.UPC_A,F.UPC_E];
+  sc=new Html5Qrcode(box.slice(1),cfg);
+  await sc.start({facingMode:'environment'},{fps:10,qrbox:{width:260,height:goods?130:200}},async(t,r)=>{await scanStop(box,stop);cb(t,r)},()=>{});
+ }catch(e){await scanStop(box,stop);say('Нет доступа к камере — разрешите её в браузере или введите код вручную')}
+}
+async function scanStop(box,stop){try{if(sc){await sc.stop();sc.clear()}}catch(e){}sc=null;$(box).hidden=true;$(stop).hidden=true}
+const stopAll=async()=>{await scanStop('#reader','#stop');await scanStop('#reader2','#cstop')};
+
+// ---------- Страница «Каталог» и корзина ----------
+let q='',cc='Все',page='scan';
+const qty=p=>CART[p.id]?'<button class="sec" data-m="'+p.id+'">−</button><span>'+CART[p.id]+'</span><button data-p="'+p.id+'">+</button>':'<button class="sm" data-p="'+p.id+'">В корзину</button>';
+function drawCat(){
+ const cats=['Все'].concat([...new Set(all().map(p=>p.c))]);
+ $('#chips').innerHTML=cats.map(c=>'<button class="chip'+(c===cc?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join('');
+ const L=all().filter(p=>(cc==='Все'||p.c===cc)&&p.n.toLowerCase().includes(q));
+ $('#list').innerHTML=L.length?L.map(p=>'<div class="it" id="r-'+p.id+'"><div><b>'+esc(dn(p))+'</b><br><span class="mut">от '+rub(prices(p)[0].v)+' / '+unit(p)+'</span></div><div class="q">'+qty(p)+'</div></div>').join(''):'<div class="mut" style="padding:10px">Ничего не найдено</div>';
+}
+function bar(){const n=Object.keys(CART).length;$('#bar').hidden=!(n&&page==='cat'&&$('#cartv').hidden);$('#openc').textContent='🛒 Корзина: '+n+' поз. — открыть'}
+function chg(id,d){
+ const p=byId(id);if(!p)return;
+ const n=Math.round(((CART[id]||0)+d*(kg(p)?0.5:1))*10)/10;
+ if(n>0)CART[id]=n;else delete CART[id];
+ ls.set('cart',CART);
+ const e=$('#r-'+id);if(e)e.querySelector('.q').innerHTML=qty(p);
+ if(!$('#cartv').hidden)drawCart();
+ bar();
+}
+function drawCart(){
+ const ids=Object.keys(CART).filter(byId);
+ $('#catv').hidden=true;$('#cartv').hidden=false;bar();
+ $('#cartv').innerHTML='<button class="sec sm" data-back="1">← В каталог</button><div class="card" style="padding:6px 10px">'
+ +(ids.length?ids.map(id=>{const p=byId(id);return '<div class="it"><div><b>'+esc(dn(p))+'</b><br><span class="mut">'+CART[id]+' '+unit(p)+'</span></div><div class="q"><button class="sec" data-m="'+id+'">−</button><span>'+CART[id]+'</span><button data-p="'+id+'">+</button></div></div>'}).join(''):'<div class="mut" style="padding:10px">Корзина пуста</div>')
+ +'</div>'+(ids.length?'<button data-calc="1">Рассчитать, где дешевле</button><div id="cres"></div><button class="sec" data-clr="1" style="margin-top:12px">Очистить корзину</button>':'');
+}
+function calc(){
+ const its=Object.keys(CART).map(byId).filter(Boolean);
+ const T=STORES.map(s=>{let t=0,miss=0;its.forEach(p=>{const r=price(p,s);if(r)t+=r.v*CART[p.id];else miss++});return{s:s,t:t,miss:miss}});
+ const full=T.filter(x=>!x.miss).sort((a,b)=>a.t-b.t),part=T.filter(x=>x.miss).sort((a,b)=>a.miss-b.miss||a.t-b.t),b0=full[0];
+ let h='<h2 style="margin-top:14px">Итого по магазинам</h2><div class="card" style="padding:6px">'
+ +full.map((x,i)=>'<div class="res'+(i?'':' best')+'"><span>'+x.s.n+(i?'':'<br><span class="tag">ВЫГОДНЕЕ ВСЕГО</span>')+'</span><span style="text-align:right"><b>'+rub(x.t)+'</b>'+(i?'<br><span class="mut">+'+rub(x.t-b0.t)+'</span>':'')+'</span></div>').join('')
+ +part.map(x=>'<div class="res"><span>'+x.s.n+'<br><span class="mut">нет '+x.miss+' из '+its.length+' поз.</span></span><span class="mut">'+rub(x.t)+' без них</span></div>').join('')+'</div>';
+ let split=0;
+ h+='<h2 style="margin-top:14px">По позициям</h2><div class="card" style="padding:6px 10px">'+its.map(p=>{const ps=prices(p);split+=ps[0].v*CART[p.id];return '<div class="it"><div><b>'+esc(dn(p))+'</b> <span class="mut">× '+CART[p.id]+' '+unit(p)+'</span><br><span class="mut">'+ps.map((x,i)=>(i?'':'<b>')+x.s.n+' '+Math.round(x.v)+(i?'':'</b>')).join(' · ')+'</span></div></div>'}).join('')+'</div>';
+ h+='<div class="card">Если брать каждую позицию там, где она дешевле: <b>'+rub(split)+'</b>'+(b0&&b0.t>split?'. Это на '+rub(b0.t-split)+' дешевле, чем в одном магазине.':'.')+'<div class="mut" style="margin-top:6px">Цены ориентировочные.</div></div>';
+ $('#cres').innerHTML=h;$('#cres').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ---------- Страница «Карты» ----------
+const FM={EAN_13:'EAN13',EAN_8:'EAN8',UPC_A:'UPC',CODE_128:'CODE128',CODE_39:'CODE39',ITF:'ITF',QR_CODE:'QR'};
+let cfmt='CODE128';
+function drawCards(){
+ $('#cst').innerHTML=STORES.map(s=>'<option>'+s.n+'</option>').join('')+'<option>Другая карта</option>';
+ $('#cl').innerHTML=CARDS.length?CARDS.map((c,i)=>'<button class="sec" data-ci="'+i+'" style="margin-bottom:8px;text-align:left;min-height:64px"><b>💳 '+esc(c.name)+'</b><br><span class="mut">'+esc(c.val)+'</span></button>').join(''):'<div class="mut">Карт пока нет — отсканируйте первую.</div>';
+}
+function showCard(i){
+ const c=CARDS[i];if(!c)return;
+ $('#ov').hidden=false;$('#ov').dataset.i=i;$('#ovt').textContent=c.name;$('#ovn').textContent=c.val;
+ const isQ=c.fmt==='QR';$('#bc').style.display=isQ?'none':'';$('#qr').style.display=isQ?'inline-block':'none';$('#qr').innerHTML='';
+ try{
+  if(isQ)new QRCode($('#qr'),{text:c.val,width:220,height:220});
+  else{try{JsBarcode('#bc',c.val,{format:c.fmt,displayValue:false,height:90,width:2,margin:0})}catch(e){JsBarcode('#bc',c.val,{format:'CODE128',displayValue:false,height:90,width:2,margin:0})}}
+ }catch(e){}
+}
+
+// ---------- Навигация и события ----------
+async function go(t){
+ await stopAll();page=t;
+ ['scan','cat','cards'].forEach(x=>{$('#p-'+x).hidden=x!==t});
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ if(t==='cat'&&$('#cartv').hidden)drawCat();
+ if(t==='cards')drawCards();
+ bar();window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+ const g=a=>e.target.closest('['+a+']');let x;
+ if(x=g('data-d')){e.preventDefault();$('#ean').value=x.dataset.d;look(x.dataset.d)}
+ else if(x=g('data-t'))go(x.dataset.t);
+ else if(x=g('data-c')){cc=x.dataset.c;drawCat()}
+ else if(x=g('data-p'))chg(x.dataset.p,1);
+ else if(x=g('data-m'))chg(x.dataset.m,-1);
+ else if(x=g('data-add')){chg(x.dataset.add,1);x.textContent='✓ Добавлено в корзину'}
+ else if(x=g('data-back')){$('#cartv').hidden=true;$('#catv').hidden=false;drawCat();bar()}
+ else if(g('data-calc'))calc();
+ else if(g('data-clr')){CART={};ls.set('cart',CART);drawCart()}
+ else if(x=g('data-ci'))showCard(+x.dataset.ci);
+ else if(x=g('data-fix')){
+  const v=parseFloat($('#fp').value.replace(',','.'));if(!(v>0))return say('Введите цену');
+  setPrice(x.dataset.fix,$('#fs').value,v);look(cur);
  }
-}
-async function stopScan(){
- try{if(sc){await sc.stop();sc.clear()}}catch(e){}
- sc=null;$('#reader').hidden=true;$('#stop').hidden=true;
-}
-
-function drawStores(){
- $('#stores').innerHTML=STORES.map(s=>'<button class="chip" data-s="'+s.id+'" aria-pressed="'+sel.has(s.id)+'">'+s.n+'</button>').join('');
-}
-function drawHist(){
- $('#hw').hidden=!hist.length;
- $('#hist').innerHTML=hist.map(x=>'<button class="hist" data-e="'+x.e+'"><span>'+esc(x.n)+'</span><span class="mut">'+rub(x.v)+'</span></button>').join('');
-}
-
-$('#scan').onclick=startScan;
-$('#stop').onclick=stopScan;
+ else if(x=g('data-new')){
+  const ean=x.dataset.new,nm=$('#nn').value.trim(),sim=$('#sim').value,pr=parseFloat($('#np').value.replace(',','.')),st=STORES.find(s=>s.id===$('#ns').value);
+  if(sim){EM[ean]=sim;if(pr>0)setPrice(sim,st.id,pr)}
+  else{
+   if(!nm||!(pr>0))return say('Укажите название и цену');
+   const id='e'+ean;CP.push({id:id,n:nm,c:'Мои товары',b:pr/st.k});EM[ean]=id;setPrice(id,st.id,pr);ls.set('cp',CP);
+  }
+  ls.set('em',EM);look(ean);
+ }
+});
+$('#scan').onclick=()=>scanStart('#reader','#stop',true,t=>{$('#ean').value=t;look(t)});
+$('#stop').onclick=()=>scanStop('#reader','#stop');
 $('#go').onclick=()=>look($('#ean').value);
 $('#ean').onkeydown=e=>{if(e.key==='Enter')look(e.target.value)};
-document.addEventListener('click',e=>{
- const a=e.target.closest('[data-d]');if(a){e.preventDefault();$('#ean').value=a.dataset.d;look(a.dataset.d)}
- const c=e.target.closest('[data-s]');if(c){const id=c.dataset.s;sel.has(id)?sel.delete(id):sel.add(id);ls.set('stores',[...sel]);drawStores()}
- const h=e.target.closest('[data-e]');if(h){$('#ean').value=h.dataset.e;look(h.dataset.e)}
-});
-drawStores();drawHist();
+$('#q').oninput=e=>{q=e.target.value.toLowerCase().trim();drawCat()};
+$('#openc').onclick=drawCart;
+$('#cscan').onclick=()=>scanStart('#reader2','#cstop',false,(t,r)=>{$('#cnum').value=t;const f=r&&r.result&&r.result.format&&r.result.format.formatName;cfmt=FM[f]||'CODE128';say('Выберите магазин и нажмите «Добавить»')});
+$('#cstop').onclick=()=>scanStop('#reader2','#cstop');
+$('#cadd').onclick=()=>{
+ const v=$('#cnum').value.trim();if(!v)return say('Введите или отсканируйте номер карты');
+ CARDS.push({name:$('#cst').value,val:v,fmt:cfmt});ls.set('cards',CARDS);$('#cnum').value='';cfmt='CODE128';say('');drawCards();
+};
+$('#ovx').onclick=()=>{$('#ov').hidden=true};
+$('#ovd').onclick=()=>{if(!confirm('Удалить карту?'))return;CARDS.splice(+$('#ov').dataset.i,1);ls.set('cards',CARDS);$('#ov').hidden=true;drawCards()};
+go('scan');
 </script>
 </body>
 </html>
